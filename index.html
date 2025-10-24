@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ООО ФудБаланс — Курсы по рациону и подсчету калорий</title>
+  <style>
+    /* Основные стили */
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: #f5f7fa;
+      color: #222;
+      transition: background-color 0.5s ease;
+    }
+    header {
+      background: linear-gradient(135deg, #2a9d8f, #21867a);
+      color: white;
+      padding: 1em 2em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      transition: background 0.4s ease;
+    }
+    header h1 {
+      margin: 0;
+      font-weight: 700;
+      font-size: 1.6rem;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 1.5em;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: color 0.3s, transform 0.3s;
+    }
+    nav a:focus, nav a:hover {
+      color: #ffe8d6;
+      text-decoration: underline;
+      transform: scale(1.05);
+      outline: none;
+    }
+    main {
+      max-width: 900px;
+      margin: 2em auto;
+      padding: 0 1em;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 3em;
+    }
+    .hero h2 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 0.3em;
+      color: #264653;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 1.5em;
+      color: #333;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+    .btn-primary {
+      background: linear-gradient(45deg, #e76f51, #d65a3a);
+      color: white;
+      border: none;
+      font-size: 1.1rem;
+      padding: 0.8em 2em;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.4s, transform 0.3s ease, box-shadow 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 5px 12px rgba(231,111,81,0.6);
+      font-weight: 700;
+    }
+    .btn-primary:hover, .btn-primary:focus {
+      background: linear-gradient(45deg, #d65a3a, #bc4c2b);
+      box-shadow: 0 7px 18px rgba(214,90,58,0.8);
+      transform: scale(1.05);
+      outline: none;
+    }
+    section.courses {
+      margin-bottom: 3em;
+    }
+    section.courses h3 {
+      color: #264653;
+      margin-bottom: 1em;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    .courses-list {
+      display: flex;
+      gap: 1.5em;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .course-card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      padding: 1.2em;
+      width: 280px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: default;
+    }
+    .course-card:hover, .course-card:focus-within {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(42,157,143,0.3);
+      outline: none;
+    }
+    .course-card h4 {
+      margin-top: 0;
+      margin-bottom: 0.7em;
+      color: #2a9d8f;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .course-card p {
+      flex-grow: 1;
+      font-size: 0.95rem;
+      color: #444;
+      line-height: 1.3;
+    }
+    .course-card .btn-enroll {
+      margin-top: 1em;
+      align-self: flex-start;
+      background: #e9c46a;
+      color: #222;
+      border: none;
+      padding: 0.6em 1.2em;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.3s ease, transform 0.25s ease;
+      display: inline-block;
+    }
+    .course-card .btn-enroll:hover, 
+    .course-card .btn-enroll:focus {
+      background: #d6b55b;
+      transform: scale(1.05);
+      outline: none;
+    }
+    section.subscriptions {
+      background: #264653;
+      color: white;
+      padding: 2em 1em;
+      border-radius: 10px;
+    }
+    section.subscriptions h3 {
+      text-align: center;
+      margin-bottom: 1.5em;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    .subs-list {
+      display: flex;
+      gap: 1.5em;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .sub-card {
+      background: #2a9d8f;
+      border-radius: 8px;
+      padding: 1.5em;
+      width: 260px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+      cursor: default;
+      border: 2px solid transparent;
+    }
+    .sub-card:hover, .sub-card:focus-within {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 22px rgba(42,154,143,0.5);
+      border-color: #e9c46a;
+      outline: none;
+    }
+    .sub-card h4 {
+      margin-bottom: 0.5em;
+      font-weight: 700;
+      font-size: 1.4rem;
+    }
+    .sub-card p {
+      margin-bottom: 1.2em;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+    .sub-card ul {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 1.2em;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+    .sub-card ul li {
+      margin-bottom: 0.4em;
+    }
+    .sub-card .btn-enroll {
+      background: #e76f51;
+      border: none;
+      color: white;
+      padding: 0.7em 1.5em;
+      border-radius: 5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .sub-card .btn-enroll:hover, .sub-card .btn-enroll:focus {
+      background: #d65a3a;
+      transform: scale(1.1);
+      outline: none;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5em 1em;
+      background: linear-gradient(135deg, #2a9d8f, #264653);
+      color: white;
+      margin-top: 3em;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.2);
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+    }
+    footer .socials {
+      margin-top: 0.8em;
+      display: flex;
+      justify-content: center;
+      gap: 1.2em;
+    }
+    footer .social-link img {
+      filter: invert(1);
+      transition: filter 0.4s ease, transform 0.3s ease;
+      vertical-align: middle;
+    }
+    footer .social-link:hover img,
+    footer .social-link:focus img {
+      filter: invert(0.6) sepia(1) saturate(5) hue-rotate(10deg);
+      transform: scale(1.2);
+      outline: none;
+    }
+    /* Адаптив */
+    @media(max-width: 700px) {
+      main {
+        padding: 0 1.5em;
+      }
+      .courses-list, .subs-list {
+        flex-direction: column;
+        align-items: center;
+      }
+      .course-card, .sub-card {
+        width: 95%;
+        max-width: 340px;
+        margin-bottom: 1.5em;
+      }
+      .hero h2 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ООО «ФудБаланс»</h1>
+  <nav>
+    <a href="#courses">Курсы</a>
+    <a href="#survey">Пройти опрос</a>
+    <a href="#subscriptions">Подписка</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="survey">
+    <h2>Научитесь считать калории и создавать идеальный рацион</h2>
+    <p>Наши курсы помогут выбрать правильное питание, понять свои потребности и выстроить здоровый образ жизни.</p>
+    <a href="https://mrqz.me/68fb8451b084cb0019b248f1" target="_blank" rel="noopener" class="btn-primary" role="button">Пройти опрос</a>
+  </section>
+
+  <section id="courses" class="courses" tabindex="-1">
+    <h3>Популярные курсы</h3>
+    <div class="courses-list">
+      <article class="course-card" tabindex="0" aria-label="Основы правильного питания">
+        <h4>Основы правильного питания</h4>
+        <p>Познакомьтесь с базовыми принципами рационального питания и научитесь составлять полезное меню.</p>
+        <a href="https://foodbalance.ru/courses/basic-nutrition" class="btn-enroll" role="button">Записаться</a>
+      </article>
+      <article class="course-card" tabindex="0" aria-label="Как считать калории">
+        <h4>Как считать калории</h4>
+        <p>Подробный курс о том, как рассчитать суточную норму калорий и контролировать их потребление.</p>
+        <a href="https://foodbalance.ru/courses/calorie-counting" class="btn-enroll" role="button">Записаться</a>
+      </article>
+      <article class="course-card" tabindex="0" aria-label="Рационы для разных целей">
+        <h4>Рационы для разных целей</h4>
+        <p>Узнайте, как подобрать рацион для похудения, набора массы или поддержания здоровья.</p>
+        <a href="https://foodbalance.ru/courses/goal-diet-plans" class="btn-enroll" role="button">Записаться</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="subscriptions" class="subscriptions" tabindex="-1">
+    <h3>Выберите подходящую подписку</h3>
+    <div class="subs-list">
+      <div class="sub-card" tabindex="0" aria-label="Базовая подписка">
+        <h4>Базовая</h4>
+        <p>₽499 / месяц</p>
+        <ul>
+          <li>Доступ к 3 базовым курсам</li>
+          <li>Еженедельные советы по питанию</li>
+          <li>Поддержка в чате</li>
+        </ul>
+        <a href="https://foodbalance.ru/subscriptions/basic" class="btn-enroll" role="button">Оформить</a>
+      </div>
+      <div class="sub-card" tabindex="0" aria-label="Продвинутая подписка">
+        <h4>Продвинутая</h4>
+        <p>₽999 / месяц</p>
+        <ul>
+          <li>Все базовые курсы + спецкурсы</li>
+          <li>Индивидуальные рекомендации</li>
+          <li>Вебинары с экспертами</li>
+        </ul>
+        <a href="https://foodbalance.ru/subscriptions/advanced" class="btn-enroll" role="button">Оформить</a>
+      </div>
+      <div class="sub-card" tabindex="0" aria-label="Премиум подписка">
+        <h4>Премиум</h4>
+        <p>₽1999 / месяц</p>
+        <ul>
+          <li>Все материалы</li>
+          <li>Персональный куратор</li>
+          <li>Эксклюзивные вебинары и чаты</li>
+        </ul>
+        <a href="https://foodbalance.ru/subscriptions/premium" class="btn-enroll" role="button">Оформить</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contacts" tabindex="-1">
+  <p>© 2025 ООО «ФудБаланс» | Тел: <a href="tel:+79991234567" style="color: #ffe8d6; text-decoration: underline;">+7 999 123-45-67</a> | Email: <a href="mailto:info@foodbalance.ru" style="color: #ffe8d6; text-decoration: underline;">info@foodbalance.ru</a></p>
+  <div class="socials" role="list">
+    <a href="https://vk.com/yourpage" target="_blank" rel="noopener" aria-label="ВКонтакте" class="social-link" role="listitem">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/VK.com-logo.svg" alt="VK" width="24" height="24" />
+    </a>
+    <a href="https://instagram.com/yourpage" target="_blank" rel="noopener" aria-label="Instagram" class="social-link" role="listitem">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Instagram" width="24" height="24" />
+    </a>
+    <a href="https://t.me/yourpage" target="_blank" rel="noopener" aria-label="Telegram" class="social-link" role="listitem">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram" width="24" height="24" />
+    </a>
+  </div>
+</footer>
+
+</body>
+</html>
